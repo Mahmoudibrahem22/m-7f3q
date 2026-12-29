@@ -368,9 +368,11 @@ const SIGN = "محمود";
     setTimeout(function(){ document.body.classList.add('gone'); }, 800);
     setTimeout(function () {
       var l = document.getElementById('letter');
-      var top = l.getBoundingClientRect().top + window.pageYOffset - 16;
-      if (top > 0) window.scrollTo({ top: top, behavior: 'smooth' });
-    }, 750);
+      var r = l.getBoundingClientRect();
+      if (r.bottom > window.innerHeight + 8) {
+        window.scrollTo({ top: l.offsetTop - 14, behavior: 'smooth' });
+      }
+    }, 850);
   }
   btn.addEventListener('click', open);
   document.querySelector('.letter').addEventListener('click', function () {});
