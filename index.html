@@ -10,7 +10,7 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0e0a0a;
@@ -50,11 +50,14 @@
 
   /* ---------- bouquet ---------- */
   .hero{
-    position:relative;width:88vw;max-width:360px;margin:0 auto;
+    position:relative;width:min(94vw,420px);max-width:420px;margin:0 auto;
+    -webkit-mask-image:radial-gradient(closest-side at 50% 50%, #000 58%, rgba(0,0,0,.9) 74%, transparent 96%);
+    mask-image:radial-gradient(closest-side at 50% 50%, #000 58%, rgba(0,0,0,.9) 74%, transparent 96%);
     transition:width 1.2s cubic-bezier(.2,.7,.2,1), opacity 1s ease, transform 1.2s cubic-bezier(.2,.7,.2,1);
   }
   .hero img{
     display:block;width:100%;height:auto;
+    mix-blend-mode:screen;
     opacity:0;transform:scale(1.035);
     transition:opacity 1.15s ease, transform 2.4s cubic-bezier(.16,.8,.24,1);
     will-change:opacity,transform;
@@ -143,7 +146,7 @@
     clip-path:polygon(0 0,100% 0,50% 100%);
   }
   .seal{
-    position:absolute;left:50%;top:58%;width:74px;height:74px;margin:-37px 0 0 -37px;
+    position:absolute;left:50%;top:58%;width:86px;height:86px;margin:-43px 0 0 -43px;
     display:grid;place-items:center;
     transition:transform .6s cubic-bezier(.4,0,.2,1), opacity .5s ease;
     filter:drop-shadow(0 5px 9px rgba(0,0,0,.45));
@@ -244,12 +247,30 @@
               <stop offset="46%" stop-color="#8e1226"/>
               <stop offset="100%" stop-color="#4d0713"/>
             </radialGradient>
+            <clipPath id="waxclip"><path d="M50 3 C58 2 62 7 69 8 C76 9 79 5 84 11 C89 17 85 21 88 27 C91 33 97 35 96 42 C95 49 89 51 89 57 C89 63 94 67 90 73 C86 79 79 76 73 80 C67 84 65 91 58 91 C51 91 48 85 42 85 C36 85 31 90 25 86 C19 82 22 75 18 70 C14 65 7 63 7 56 C7 49 13 46 13 40 C13 34 7 30 11 24 C15 18 22 21 27 16 C32 11 33 4 40 3 C44 2 46 3 50 3 Z"/></clipPath>
+            <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="2.2"/>
+            </filter>
+            <filter id="grain">
+              <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" result="n"/>
+              <feColorMatrix in="n" type="saturate" values="0"/>
+              <feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+            </filter>
           </defs>
           <path fill="url(#wax)" d="M50 3 C58 2 62 7 69 8 C76 9 79 5 84 11 C89 17 85 21 88 27 C91 33 97 35 96 42 C95 49 89 51 89 57 C89 63 94 67 90 73 C86 79 79 76 73 80 C67 84 65 91 58 91 C51 91 48 85 42 85 C36 85 31 90 25 86 C19 82 22 75 18 70 C14 65 7 63 7 56 C7 49 13 46 13 40 C13 34 7 30 11 24 C15 18 22 21 27 16 C32 11 33 4 40 3 C44 2 46 3 50 3 Z"/>
           <ellipse cx="41" cy="31" rx="16" ry="11" fill="rgba(255,210,200,.16)"/>
           <path fill="none" stroke="rgba(255,210,190,.30)" stroke-width="2" d="M50 9 C57 8 61 12 67 13 C73 14 76 11 80 16 C84 21 81 25 84 30 C87 35 92 37 91 43 C90 49 85 51 85 56 C85 61 89 65 86 70 C83 75 77 72 72 76 C67 80 65 85 59 85 C53 85 50 80 45 80 C40 80 36 84 31 81 C26 78 29 72 26 68 C23 64 17 62 17 56 C17 50 22 48 22 43 C22 38 17 35 20 30 C23 25 29 28 33 24 C37 20 38 14 44 13 C47 12 48 9 50 9 Z"/>
+          <g transform="translate(50,50) scale(.9) translate(-50,-50)" filter="url(#soft)" opacity=".55">
+            <path fill="none" stroke="#3d0410" stroke-width="7" d="M50 3 C58 2 62 7 69 8 C76 9 79 5 84 11 C89 17 85 21 88 27 C91 33 97 35 96 42 C95 49 89 51 89 57 C89 63 94 67 90 73 C86 79 79 76 73 80 C67 84 65 91 58 91 C51 91 48 85 42 85 C36 85 31 90 25 86 C19 82 22 75 18 70 C14 65 7 63 7 56 C7 49 13 46 13 40 C13 34 7 30 11 24 C15 18 22 21 27 16 C32 11 33 4 40 3 C44 2 46 3 50 3 Z"/>
+          </g>
+          <rect x="0" y="0" width="100" height="100" filter="url(#grain)" opacity=".5" style="clip-path:url(#waxclip)"/>
+          <g transform="translate(50,52)">
+            <path d="M0 17 C-2 13 -19 4 -19 -7 C-19 -14 -13 -19 -7 -19 C-3 -19 -1 -16 0 -13 C1 -16 3 -19 7 -19 C13 -19 19 -14 19 -7 C19 4 2 13 0 17 Z"
+                  fill="#f6e2c6" opacity=".95"/>
+            <path d="M0 17 C-2 13 -19 4 -19 -7 C-19 -14 -13 -19 -7 -19 C-3 -19 -1 -16 0 -13 C1 -16 3 -19 7 -19 C13 -19 19 -14 19 -7 C19 4 2 13 0 17 Z"
+                  fill="none" stroke="rgba(120,0,20,.35)" stroke-width="1.4"/>
+          </g>
         </svg>
-        <span>م</span>
       </span>
     </button>
   </div>
@@ -282,8 +303,6 @@ const SIGN = "محمود";
 (function () {
   var body = document.body;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var params = new URLSearchParams(location.search);
-  var frozen = params.has('p') ? Math.max(0, Math.min(1, parseFloat(params.get('p')) || 0)) : null;
 
   /* letter text */
   var lb = document.getElementById('letterBody');
@@ -378,7 +397,7 @@ const SIGN = "محمود";
     if (progress > 0.04) {
       var hr = heroRect();
       var cxp = hr.x + hr.w / 2, cyp = hr.y + hr.h / 2;
-      var rad = Math.max(hr.w, 120) * 0.92;
+      var rad = Math.max(hr.w, 120) * 1.45;
       var g2 = ctx.createRadialGradient(cxp, cyp, rad * 0.12, cxp, cyp, rad);
       var a = 0.20 * Math.min(1, progress * 1.4);
       g2.addColorStop(0, 'rgba(150,22,38,' + a + ')');
@@ -391,10 +410,8 @@ const SIGN = "محمود";
     /* gold dust always */
     for (var k = 0; k < sparks.length; k++) {
       var s = sparks[k];
-      if (!frozen) {
-        s.y += s.vy * 0.016; s.x += s.vx * 0.016;
-        if (s.y < -6) { s.y = H + 6; s.x = Math.random() * W; }
-      }
+      s.y += s.vy * 0.016; s.x += s.vx * 0.016;
+      if (s.y < -6) { s.y = H + 6; s.x = Math.random() * W; }
       ctx.beginPath();
       ctx.fillStyle = 'rgba(226,196,140,' + (s.a * (1 - progress * 0.6)) + ')';
       ctx.arc(s.x, s.y, s.s, 0, 6.2832);
@@ -419,7 +436,7 @@ const SIGN = "محمود";
       ctx.globalAlpha = Math.min(1, 0.25 + e) * fade;
       ctx.fillStyle = 'rgb(' + Math.min(255, (p.r * 1.3 + 22) | 0) + ',' + Math.min(255, (p.g * 1.25 + 10) | 0) + ',' + Math.min(255, (p.b * 1.25 + 10) | 0) + ')';
       ctx.translate(x, y);
-      ctx.rotate(p.rot + (frozen ? 0 : p.spin * local));
+      ctx.rotate(p.rot + p.spin * local);
       if (p.petal) {
         ctx.beginPath();
         ctx.ellipse(0, 0, sz * 1.5, sz * 0.8, 0, 0, 6.2832);
@@ -452,12 +469,6 @@ const SIGN = "محمود";
   }
 
   function start() {
-    if (frozen !== null) {
-      if (frozen > 0.40) body.classList.add('half');
-      if (frozen > 0.68) body.classList.add('sharp');
-      drawFrame(frozen, 0);
-      return;
-    }
     if (reduce) {
       body.classList.add('sharp');
       ctx.clearRect(0, 0, W, H);
@@ -481,7 +492,6 @@ const SIGN = "محمود";
     sizeCanvas();
     if (done) { drawFrame(1, 0); return; }
     build();
-    if (frozen !== null) drawFrame(frozen, 0);
   });
 
   /* ---------- open the letter ---------- */
@@ -500,10 +510,6 @@ const SIGN = "محمود";
   });
 
   /* debug: ?p=0.45 freezes mid-assembly, ?p=1 shows the finished bouquet */
-  if (params.has('p')) {
-    if (frozen > 0.40) body.classList.add('half');
-    if (frozen > 0.68) body.classList.add('sharp');
-  }
 })();
 </script>
 </body>
